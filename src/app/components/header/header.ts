@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, HostListener, signal } from '@angular/core';
 import { profile } from '../../data/portfolio-data';
 
 type Theme = 'dark' | 'light';
@@ -26,6 +26,27 @@ export class Header {
   ];
 
   protected readonly theme = signal<Theme>(this.currentTheme());
+  protected readonly menuOpen = signal(false);
+
+  protected toggleMenu(): void {
+    this.menuOpen.update((open) => !open);
+  }
+
+  protected closeMenu(): void {
+    this.menuOpen.set(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  protected onEscape(): void {
+    this.closeMenu();
+  }
+
+  @HostListener('window:resize')
+  protected onResize(): void {
+    if (window.innerWidth > 820) {
+      this.closeMenu();
+    }
+  }
 
   protected toggleTheme(): void {
     const next: Theme = this.theme() === 'dark' ? 'light' : 'dark';

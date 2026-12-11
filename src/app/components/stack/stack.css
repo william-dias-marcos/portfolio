@@ -55,7 +55,12 @@
 }
 
 @media (max-width: 640px) {
+  .stack-grid {
+    gap: 1rem;
+  }
+
   .stack-group {
-    height: 19rem;
+    height: 18.5rem;
+    padding: 1.15rem;
   }
 }

@@ -17,6 +17,10 @@
 }
 
 .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
   font-family: var(--mono);
   font-size: 0.9rem;
   text-decoration: none;
@@ -74,4 +78,23 @@
 .footer-note::before {
   content: '$ ';
   color: var(--green-dim);
+}
+
+@media (max-width: 640px) {
+  .contact-panel {
+    padding: 1.25rem 1.15rem;
+  }
+
+  .contact-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .site-footer {
+    margin-top: 3rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
 }

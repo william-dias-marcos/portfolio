@@ -1,38 +1,62 @@
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="#inicio" aria-label="William Dias Marcos — voltar ao início">
+    <a class="brand" href="#inicio" aria-label="William Dias Marcos — voltar ao início" (click)="closeMenu()">
       <span class="status-dot" aria-hidden="true"></span>
       <span class="brand-name">william-dias-marcos</span>
       <span class="brand-role">devops</span>
     </a>
 
     <div class="header-actions">
-    <nav aria-label="Navegação principal">
-      <ul class="nav-list">
-        @for (link of links; track link.href) {
-          <li><a [href]="link.href">{{ link.label }}</a></li>
+      <button
+        type="button"
+        class="menu-toggle"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="navegacao-principal"
+        [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'"
+      >
+        @if (menuOpen()) {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        } @else {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
         }
-      </ul>
-    </nav>
+      </button>
 
-    <button
-      type="button"
-      class="theme-toggle"
-      (click)="toggleTheme()"
-      [attr.aria-label]="theme() === 'dark' ? 'Alternar para tema claro' : 'Alternar para tema escuro'"
-      [attr.aria-pressed]="theme() === 'light'"
-    >
-      @if (theme() === 'dark') {
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-        </svg>
-      } @else {
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        </svg>
-      }
-    </button>
+      <nav
+        id="navegacao-principal"
+        class="main-nav"
+        [class.open]="menuOpen()"
+        aria-label="Navegação principal"
+      >
+        <ul class="nav-list">
+          @for (link of links; track link.href) {
+            <li><a [href]="link.href" (click)="closeMenu()">{{ link.label }}</a></li>
+          }
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        class="theme-toggle"
+        (click)="toggleTheme()"
+        [attr.aria-label]="theme() === 'dark' ? 'Alternar para tema claro' : 'Alternar para tema escuro'"
+        [attr.aria-pressed]="theme() === 'light'"
+      >
+        @if (theme() === 'dark') {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        } @else {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        }
+      </button>
     </div>
   </div>
 </header>

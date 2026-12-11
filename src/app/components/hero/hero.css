@@ -55,6 +55,10 @@ h1 {
 }
 
 .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
   font-family: var(--mono);
   font-size: 0.9rem;
   text-decoration: none;
@@ -175,5 +179,39 @@ h1 {
   .hero {
     grid-template-columns: 1fr;
     padding-top: 3rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    gap: 1.8rem;
+    padding: 2.2rem 0 1rem;
+  }
+
+  .hero-summary {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .hero-panel {
+    padding: 1rem;
+  }
+
+  .panel-head {
+    flex-wrap: wrap;
+    gap: 0.4rem 0.8rem;
+  }
+
+  .panel-legend {
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+  }
+
+  .chart {
+    height: 110px;
   }
 }

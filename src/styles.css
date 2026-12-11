@@ -58,6 +58,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip;
   background:
     radial-gradient(900px 480px at 85% -10%, var(--glow-orange), transparent 60%),
     radial-gradient(800px 500px at -10% 20%, var(--glow-green), transparent 60%),
@@ -164,5 +165,19 @@ a:hover {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: calc(100% - 2rem);
+  }
+
+  .section {
+    padding: 3rem 0 0.5rem;
+  }
+
+  .section-title {
+    margin-bottom: 1.4rem;
   }
 }
