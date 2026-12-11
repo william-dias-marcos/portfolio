@@ -1,0 +1,53 @@
+<section id="projetos" class="section container" aria-labelledby="projetos-title">
+  <p class="section-label">// projetos</p>
+  <h2 id="projetos-title" class="section-title">Projetos em destaque</h2>
+
+  <div class="projects-grid">
+    @for (project of projects; track project.name) {
+      <article class="panel project-card">
+        <header class="project-head">
+          <span class="project-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            public
+          </span>
+          <h3>
+            <a [href]="project.url" target="_blank" rel="noopener noreferrer">
+              {{ project.name }}
+            </a>
+          </h3>
+          <p class="project-tagline">{{ project.tagline }}</p>
+        </header>
+
+        <div
+          class="card-scroll project-scroll"
+          tabindex="0"
+          [attr.aria-label]="'Detalhes do projeto ' + project.name"
+        >
+          <p class="project-description">{{ project.description }}</p>
+
+          <ul class="project-highlights">
+            @for (highlight of project.highlights; track highlight) {
+              <li>{{ highlight }}</li>
+            }
+          </ul>
+
+          <ul class="chip-list" aria-label="Tecnologias utilizadas">
+            @for (tech of project.stack; track tech) {
+              <li class="chip">{{ tech }}</li>
+            }
+          </ul>
+        </div>
+
+        <a
+          class="project-link"
+          [href]="project.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="'Ver ' + project.name + ' no GitHub'"
+        >
+          ver no GitHub →
+        </a>
+      </article>
+    }
+  </div>
+</section>

@@ -1,0 +1,24 @@
+<section id="stack" class="section container" aria-labelledby="stack-title">
+  <p class="section-label">// stack</p>
+  <h2 id="stack-title" class="section-title">Ferramentas do dia a dia</h2>
+
+  <div class="stack-grid">
+    @for (group of groups; track group.title) {
+      <div class="panel stack-group">
+        <h3>{{ group.title }}</h3>
+        <ul
+          class="card-scroll stack-list"
+          tabindex="0"
+          [attr.aria-label]="'Lista de ferramentas: ' + group.title"
+        >
+          @for (item of group.items; track item) {
+            <li>
+              <span class="item-dot" aria-hidden="true"></span>
+              {{ item }}
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</section>

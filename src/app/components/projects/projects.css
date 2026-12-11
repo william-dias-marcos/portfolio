@@ -1,0 +1,121 @@
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 1.4rem;
+}
+
+.project-card {
+  padding: 1.5rem;
+  height: 34rem;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.project-card:hover {
+  border-color: rgba(34, 197, 94, 0.5);
+  transform: translateY(-2px);
+}
+
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green-dim);
+}
+
+.project-head h3 {
+  font-family: var(--mono);
+  font-size: 1.25rem;
+  margin: 0.6rem 0 0.3rem;
+  word-break: break-word;
+}
+
+.project-head h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.project-head h3 a:hover {
+  color: var(--green);
+}
+
+.project-tagline {
+  color: var(--orange);
+  font-weight: 600;
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.project-head {
+  flex: none;
+}
+
+.project-scroll {
+  flex: 1;
+  min-height: 0;
+  padding-right: 0.4rem;
+}
+
+.project-description {
+  color: var(--text-muted);
+  margin: 1rem 0;
+}
+
+.project-highlights {
+  margin: 0 0 1.3rem;
+  padding-left: 1.1rem;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.project-highlights li::marker {
+  color: var(--green-dim);
+}
+
+.chip-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.4rem;
+  padding: 0;
+}
+
+.chip {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--text);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 999px;
+  padding: 0.22rem 0.7rem;
+}
+
+.project-link {
+  flex: none;
+  margin-top: 1.1rem;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  text-decoration: none;
+  align-self: flex-start;
+}
+
+@media (max-width: 640px) {
+  .project-card {
+    height: 30rem;
+  }
+}

@@ -1,0 +1,31 @@
+<section id="contato" class="section container" aria-labelledby="contato-title">
+  <p class="section-label">// contato</p>
+  <h2 id="contato-title" class="section-title">Vamos conversar</h2>
+
+  <div class="panel contact-panel">
+    <p class="contact-text">
+      Quer falar sobre observabilidade, automação ou algum dos projetos acima?
+      Me encontra no GitHub ou no LinkedIn.
+    </p>
+
+    <div class="contact-actions">
+      <a class="btn btn-primary" [href]="profile.github" target="_blank" rel="noopener noreferrer">
+        GitHub
+      </a>
+      <a class="btn btn-ghost" [href]="profile.linkedin" target="_blank" rel="noopener noreferrer">
+        LinkedIn
+      </a>
+    </div>
+
+    <p class="contact-meta">
+      {{ profile.name }} · {{ profile.role }} · {{ profile.location }}
+    </p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© {{ year }} {{ profile.name }}</span>
+    <span class="footer-note">feito com Angular · deploy via GitHub Actions</span>
+  </div>
+</footer>
