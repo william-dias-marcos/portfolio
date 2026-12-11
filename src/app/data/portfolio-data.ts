@@ -89,7 +89,7 @@ export const projects: Project[] = [
 export const stackGroups: StackGroup[] = [
   {
     title: 'Observabilidade',
-    items: ['Prometheus', 'Grafana', 'Alertmanager', 'VictoriaMetrics', 'OpenTelemetry'],
+    items: ['Prometheus', 'Grafana', 'Alertmanager', 'VictoriaMetrics', 'OpenTelemetry', 'Uptime Kuma'],
   },
   {
     title: 'Infraestrutura & automação',
