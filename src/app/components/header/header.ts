@@ -1,5 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { profile } from '../../data/portfolio-data';
+
+type Theme = 'dark' | 'light';
+
+const STORAGE_KEY = 'portfolio-theme';
+const THEME_COLORS: Record<Theme, string> = {
+  dark: '#0b0f14',
+  light: '#f4f7fa',
+};
 
 @Component({
   selector: 'app-header',
@@ -16,4 +24,25 @@ export class Header {
     { href: '#certificacoes', label: 'certificações' },
     { href: '#contato', label: 'contato' },
   ];
+
+  protected readonly theme = signal<Theme>(this.currentTheme());
+
+  protected toggleTheme(): void {
+    const next: Theme = this.theme() === 'dark' ? 'light' : 'dark';
+    this.theme.set(next);
+    document.documentElement.dataset['theme'] = next;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', THEME_COLORS[next]);
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // localStorage indisponível (ex.: preview em arquivo único):
+      // o tema vale só para a sessão atual.
+    }
+  }
+
+  private currentTheme(): Theme {
+    return document.documentElement.dataset['theme'] === 'light' ? 'light' : 'dark';
+  }
 }

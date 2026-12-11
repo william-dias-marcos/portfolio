@@ -29,18 +29,18 @@
 .btn-primary {
   background: var(--orange-strong);
   border-color: var(--orange-strong);
-  color: #fff7ed;
+  color: var(--btn-primary-text);
   font-weight: 700;
 }
 
 .btn-primary:hover {
-  background: #ff7a1a;
-  color: #fff7ed;
+  background: var(--btn-primary-hover);
+  color: var(--btn-primary-text);
 }
 
 .btn-ghost {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--chip-bg);
 }
 
 .btn-ghost:hover {

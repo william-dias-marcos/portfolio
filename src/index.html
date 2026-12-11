@@ -10,6 +10,28 @@
       content="Portfólio de William Dias Marcos, DevOps Engineer e ex-desenvolvedor front-end, de Porto Alegre/RS. Observabilidade, automação, CI/CD e infraestrutura como código."
     />
     <meta name="theme-color" content="#0b0f14" />
+    <script>
+      // Define o tema antes da primeira pintura para evitar flash:
+      // escolha salva > preferência do sistema > dark.
+      (function () {
+        var theme = 'dark';
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          if (saved === 'light' || saved === 'dark') {
+            theme = saved;
+          } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+            theme = 'light';
+          }
+        } catch (e) {
+          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+            theme = 'light';
+          }
+        }
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f7fa' : '#0b0f14');
+      })();
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="William Dias Marcos — DevOps Engineer" />
     <meta
