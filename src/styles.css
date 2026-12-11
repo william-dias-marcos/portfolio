@@ -11,6 +11,8 @@
   --orange-strong: #f46800;
   --focus: #7dd3fc;
   --header-bg: rgba(11, 15, 20, 0.88);
+  --header-bg-solid: #0b0f14;
+  --menu-shadow: 0 18px 32px rgba(0, 0, 0, 0.45);
   --chip-bg: rgba(255, 255, 255, 0.03);
   --btn-primary-text: #fff7ed;
   --btn-primary-hover: #ff7a1a;
@@ -38,6 +40,8 @@
   --orange-strong: #ea580c;
   --focus: #0369a1;
   --header-bg: rgba(244, 247, 250, 0.9);
+  --header-bg-solid: #f4f7fa;
+  --menu-shadow: 0 18px 32px rgba(22, 32, 43, 0.18);
   --chip-bg: rgba(15, 23, 42, 0.04);
   --btn-primary-text: #fff7ed;
   --btn-primary-hover: #c2410c;
