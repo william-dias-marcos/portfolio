@@ -1,0 +1,65 @@
+<section id="inicio" class="hero container" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="hero-status">
+      <span class="status-dot" aria-hidden="true"></span>
+      status: operational
+      <span class="hero-status-sep" aria-hidden="true">·</span>
+      {{ profile.location }}
+    </p>
+
+    <h1 id="hero-title">{{ profile.name }}</h1>
+
+    <p class="hero-role">{{ profile.role }}</p>
+
+    <p class="hero-summary">{{ profile.summary }}</p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" [href]="profile.github" target="_blank" rel="noopener noreferrer">
+        GitHub
+      </a>
+      <a class="btn btn-ghost" [href]="profile.linkedin" target="_blank" rel="noopener noreferrer">
+        LinkedIn
+      </a>
+      <a class="btn btn-ghost" href="#projetos">Ver projetos</a>
+    </div>
+  </div>
+
+  <div class="panel hero-panel" aria-hidden="true">
+    <div class="panel-head">
+      <span class="panel-title">observability / overview</span>
+      <span class="panel-badge">live</span>
+    </div>
+
+    <svg class="chart" viewBox="0 0 320 120" preserveAspectRatio="none" focusable="false">
+      <defs>
+        <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#22c55e" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#22c55e" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g class="chart-grid">
+        <line x1="0" y1="30" x2="320" y2="30" />
+        <line x1="0" y1="60" x2="320" y2="60" />
+        <line x1="0" y1="90" x2="320" y2="90" />
+      </g>
+      <path
+        class="chart-area"
+        d="M0,92 L32,84 L64,88 L96,70 L128,74 L160,56 L192,62 L224,44 L256,50 L288,34 L320,40 L320,120 L0,120 Z"
+      />
+      <path
+        class="chart-line"
+        d="M0,92 L32,84 L64,88 L96,70 L128,74 L160,56 L192,62 L224,44 L256,50 L288,34 L320,40"
+      />
+      <path
+        class="chart-line chart-line-orange"
+        d="M0,100 L32,96 L64,98 L96,90 L128,92 L160,84 L192,86 L224,78 L256,80 L288,72 L320,74"
+      />
+    </svg>
+
+    <ul class="panel-legend">
+      <li><span class="legend-dot legend-green"></span>metrics</li>
+      <li><span class="legend-dot legend-orange"></span>alerts</li>
+      <li><span class="legend-dot legend-muted"></span>dashboards</li>
+    </ul>
+  </div>
+</section>

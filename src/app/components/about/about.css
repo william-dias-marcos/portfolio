@@ -1,0 +1,14 @@
+.about-text {
+  width: 100%;
+}
+
+.about-text p {
+  color: var(--text-muted);
+  font-size: 1.03rem;
+  line-height: 1.75;
+  margin: 0 0 1.2rem;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
+}
